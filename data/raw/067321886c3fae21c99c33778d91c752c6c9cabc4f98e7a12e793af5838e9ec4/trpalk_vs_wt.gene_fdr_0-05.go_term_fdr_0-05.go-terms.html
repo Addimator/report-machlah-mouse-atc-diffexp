@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.16.3"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-6402b53a2925648a2deeabf31bc189bc"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "pi_value", "scale": {"scheme": "viridis"}, "title": "pi_value", "type": "quantitative"}, "tooltip": [{"field": "term", "type": "nominal"}, {"field": "effect", "type": "quantitative"}, {"field": "pi_value", "type": "quantitative"}], "x": {"field": "effect", "title": "Effect", "type": "quantitative"}, "y": {"field": "term", "sort": "-color", "title": "Term", "type": "nominal"}}, "height": 400, "title": "Top GO-Terms", "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v5.16.3.json", "datasets": {"data-6402b53a2925648a2deeabf31bc189bc": [{"term": "protein binding", "effect": 2595.779998, "pi_value": 797743.4899905078}, {"term": "nucleus", "effect": 2490.819838, "pi_value": 632575.9024475163}, {"term": "membrane", "effect": 3260.0346, "pi_value": 608640.4388557449}, {"term": "cytosol", "effect": 1791.80526, "pi_value": 418613.7416918857}, {"term": "plasma membrane", "effect": 2288.8426, "pi_value": 231435.64440868635}, {"term": "metal ion binding", "effect": 1522.3399, "pi_value": 181594.24041754633}, {"term": "nucleoplasm", "effect": 1291.9662, "pi_value": 164943.23242273074}, {"term": "mitochondrion", "effect": 906.8064, "pi_value": 148210.96414219608}, {"term": "identical protein binding", "effect": 1017.797938, "pi_value": 89924.09724446264}, {"term": "endoplasmic reticulum", "effect": 828.1131, "pi_value": 83099.50289686394}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

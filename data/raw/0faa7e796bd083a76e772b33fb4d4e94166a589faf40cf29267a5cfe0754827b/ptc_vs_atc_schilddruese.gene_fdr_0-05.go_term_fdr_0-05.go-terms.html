@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.16.3"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-ab29e5a27062e3a8788dfabef4131a32"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "pi_value", "scale": {"scheme": "viridis"}, "title": "pi_value", "type": "quantitative"}, "tooltip": [{"field": "term", "type": "nominal"}, {"field": "effect", "type": "quantitative"}, {"field": "pi_value", "type": "quantitative"}], "x": {"field": "effect", "title": "Effect", "type": "quantitative"}, "y": {"field": "term", "sort": "-color", "title": "Term", "type": "nominal"}}, "height": 400, "title": "Top GO-Terms", "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v5.16.3.json", "datasets": {"data-ab29e5a27062e3a8788dfabef4131a32": [{"term": "cytoplasm", "effect": 591.106, "pi_value": 55476.00540674461}, {"term": "protein binding", "effect": 456.122, "pi_value": 32462.40532600155}, {"term": "nucleus", "effect": 425.516, "pi_value": 21811.93945241192}, {"term": "membrane", "effect": 525.4, "pi_value": 20175.733809448455}, {"term": "cytosol", "effect": 314.58, "pi_value": 16125.362883980251}, {"term": "plasma membrane", "effect": 401.786, "pi_value": 12001.612859928644}, {"term": "nucleoplasm", "effect": 250.955, "pi_value": 8265.253539824453}, {"term": "identical protein binding", "effect": 192.525, "pi_value": 7280.885735924167}, {"term": "cytoskeleton", "effect": 145.322, "pi_value": 3740.7056367085156}, {"term": "metal ion binding", "effect": 226.452, "pi_value": 3548.882187538958}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
